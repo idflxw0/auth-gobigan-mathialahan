@@ -1,0 +1,39 @@
+<!-- ... -->
+<h1>Bat-Ordinateur</h1>
+<p id="welcome">Bienvenue dans le système de la Batcave.</p>
+
+<div
+  id="arsenal"
+  style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;"
+></div>
+<!-- ... -->
+<script>
+  // Le navigateur ne réutilise pas automatiquement les identifiants dans un fetch()
+  const username = prompt("Nom d'utilisateur")
+  const password = prompt('Mot de passe')
+  const authHeader = 'Basic ' + btoa(`${username}:${password}`)
+
+  fetch('/api/me', { headers: { Authorization: authHeader } })
+    .then(res => res.json())
+    .then(user => {
+      document.getElementById('welcome').innerText =
+        `Bienvenue, Justicier ${user.username}`
+    })
+
+  fetch('/api/secrets', { headers: { Authorization: authHeader } })
+    .then(res => res.json())
+    .then(gadgets => {
+      const arsenal = document.getElementById('arsenal')
+      gadgets.forEach(gadget => {
+        const card = document.createElement('div')
+        card.style.border = '1px solid #ccc'
+        card.style.padding = '1rem'
+        card.innerHTML = `
+          <i class="${gadget.icon}"></i>
+          <h3>${gadget.name}</h3>
+          <p>${gadget.desc}</p>
+        `
+        arsenal.appendChild(card)
+      })
+    })
+</script>
