@@ -1,0 +1,30 @@
+<!-- ... -->
+<h1>Bat-Ordinateur</h1>
+<p id="welcome">Bienvenue, Justicier {{username}}</p>
+
+<a href="/auth/logout">Se déconnecter</a>
+
+<div
+  id="arsenal"
+  style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;"
+></div>
+<!-- ... -->
+<script>
+  // Le cookie de session est envoyé automatiquement par le navigateur
+  fetch('/api/secrets')
+    .then(res => res.json())
+    .then(gadgets => {
+      const arsenal = document.getElementById('arsenal')
+      gadgets.forEach(gadget => {
+        const card = document.createElement('div')
+        card.style.border = '1px solid #ccc'
+        card.style.padding = '1rem'
+        card.innerHTML = `
+          <i class="${gadget.icon}"></i>
+          <h3>${gadget.name}</h3>
+          <p>${gadget.desc}</p>
+        `
+        arsenal.appendChild(card)
+      })
+    })
+</script>
