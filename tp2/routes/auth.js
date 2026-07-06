@@ -5,7 +5,6 @@ const db = require('../config/db')
 
 const router = express.Router()
 
-// Compteur en mémoire des tentatives échouées, par nom d'utilisateur
 const failedAttempts = {}
 
 router.get('/login', (req, res) => {
