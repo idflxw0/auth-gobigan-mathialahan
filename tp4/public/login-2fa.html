@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Double authentification - Bat-Ordinateur</title>
+</head>
+<body>
+  <h1>Vérification en deux étapes</h1>
+  <p>Saisissez le code à 6 chiffres généré par votre application d'authentification.</p>
+  <form id="login-2fa-form">
+    <label for="code">Code TOTP</label>
+    <input type="text" id="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required />
+    <button type="submit">Valider</button>
+    <p id="message"></p>
+  </form>
+
+  <script src="/login-2fa.js"></script>
+</body>
+</html>

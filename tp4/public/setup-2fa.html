@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Activer la 2FA - Bat-Ordinateur</title>
+</head>
+<body>
+  <h1>Activer la double authentification</h1>
+
+  <section id="step-credentials">
+    <p>Confirmez votre mot de passe pour générer une clé TOTP.</p>
+    <form id="init-form">
+      <label for="username">Nom d'utilisateur</label>
+      <input type="text" id="username" required />
+      <label for="password">Mot de passe</label>
+      <input type="password" id="password" required />
+      <button type="submit">Générer le QR Code</button>
+      <p id="init-message"></p>
+    </form>
+  </section>
+
+  <section id="step-scan" style="display: none;">
+    <p>Scannez ce QR Code avec Google Authenticator (ou équivalent), puis saisissez le premier code généré.</p>
+    <img id="qr-code" alt="QR Code TOTP" />
+    <p>Secret de secours (à noter en lieu sûr) : <code id="secret-fallback"></code></p>
+    <form id="confirm-form">
+      <label for="code">Code TOTP</label>
+      <input type="text" id="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required />
+      <button type="submit">Confirmer</button>
+      <p id="confirm-message"></p>
+    </form>
+  </section>
+
+  <script src="/setup-2fa.js"></script>
+</body>
+</html>
