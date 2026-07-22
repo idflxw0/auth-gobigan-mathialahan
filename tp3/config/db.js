@@ -1,7 +1,6 @@
 const Database = require('better-sqlite3');
 const db = new Database('auth_demo.db');
 
-// Création de la table avec `username` UNIQUE
 db.prepare(`
   CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,

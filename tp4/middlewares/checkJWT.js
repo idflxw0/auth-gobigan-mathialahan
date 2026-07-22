@@ -21,8 +21,6 @@ function checkJWT(req, res, next) {
   }
 }
 
-// Challenge 2 : autorisation fine par scopes (façon OAuth2), distincte de
-// l'authentification. Un JWT valide ne suffit plus, il faut le bon droit.
 function checkScope(requiredScope) {
   return (req, res, next) => {
     if (!req.user?.scopes?.includes(requiredScope)) {

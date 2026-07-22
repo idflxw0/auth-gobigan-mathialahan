@@ -1,5 +1,3 @@
-// Retry Pattern : encapsule fetch pour rafraîchir automatiquement un accessToken expiré
-// et rejouer la requête initiale de manière transparente pour l'utilisateur.
 async function apiFetch(url, options = {}) {
   let response = await fetch(url, { ...options, credentials: 'same-origin' })
 

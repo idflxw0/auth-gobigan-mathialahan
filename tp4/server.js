@@ -10,7 +10,6 @@ const twoFactorRouter = require('./routes/twoFactor')
 
 const app = express()
 
-// Étape 1 : en-têtes de sécurité, en tout premier dans le cycle de requêtes.
 app.use(helmet())
 
 app.use(express.json())

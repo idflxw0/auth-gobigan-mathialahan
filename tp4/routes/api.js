@@ -47,7 +47,6 @@ function issueSession(res, user) {
   res.cookie('refreshToken', refreshToken, refreshCookieOptions)
 }
 
-// Étape 7 : second verrou du protocole — le JWT n'est émis qu'après ce contrôle.
 router.post('/verify-2fa', (req, res) => {
   const { username, code } = req.body
 
@@ -78,12 +77,10 @@ router.post('/verify-2fa', (req, res) => {
   res.json({ message: 'Connexion complète.' })
 })
 
-// Challenge 2 : la lecture du profil exige déjà un scope explicite
 router.get('/user/me', checkJWT, checkScope('computers:read'), (req, res) => {
   res.json({ id: req.user.id, username: req.user.username, role: req.user.role, scopes: req.user.scopes })
 })
 
-// Renvoie l'arsenal de gadgets de Batman (Challenge 2 : nécessite le scope armory:weapons)
 router.get('/secrets', checkJWT, checkScope('armory:weapons'), (req, res) => {
   res.json([
     { name: 'Batarang', desc: 'Arme de jet', icon: 'fa-shuriken' },
@@ -92,17 +89,14 @@ router.get('/secrets', checkJWT, checkScope('armory:weapons'), (req, res) => {
   ])
 })
 
-// Challenge 2 : commande active de la Batmobile — privilège élevé
 router.get('/batmobile/control', checkJWT, checkScope('batmobile:control'), (req, res) => {
   res.json({ message: 'Commandes de la Batmobile déverrouillées.', launchCode: 'BM-7743-ALFRED' })
 })
 
-// Challenge 2 : simple lecture de statut — privilège bas, accessible aux alliés
 router.get('/batmobile/status', checkJWT, checkScope('batmobile:status'), (req, res) => {
   res.json({ status: 'En stationnement, Batcave niveau -3.', fuel: '92%' })
 })
 
-// Étape 2 + Challenge 1 : rafraîchissement de l'accessToken avec rotation et détection de vol
 router.post('/auth/refresh', (req, res) => {
   const oldToken = req.cookies.refreshToken
   if (!oldToken) {
@@ -157,7 +151,6 @@ router.post('/auth/refresh', (req, res) => {
   res.json({ message: 'Jeton rafraîchi.' })
 })
 
-// Étape 5 (héritée du TP3) : changement de mot de passe (double validation côté serveur)
 router.post('/auth/change-password', checkJWT, async (req, res) => {
   const { oldPassword, newPassword } = req.body
 

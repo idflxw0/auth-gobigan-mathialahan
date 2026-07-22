@@ -73,7 +73,6 @@ router.post('/login', async (req, res) => {
     return
   }
 
-  // Authentification réussie : réinitialise le compteur
   delete failedAttempts[username]
 
   const accessToken = jwt.sign(
@@ -104,7 +103,6 @@ router.post('/logout', (req, res) => {
   res.json({ message: 'Déconnecté.' })
 })
 
-// Challenge 2 : deuxième facteur avant d'obtenir un JWT avec is2FAVerified: true
 router.post('/verify-2fa', checkJWT, (req, res) => {
   const { code } = req.body
 

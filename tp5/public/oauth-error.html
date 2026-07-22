@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Connexion impossible - Bat-Ordinateur</title>
+</head>
+<body>
+  <h1>La connexion a échoué</h1>
+  <p id="details"></p>
+  <a href="/index.html">Retour à la connexion</a>
+
+  <script>
+    const params = new URLSearchParams(window.location.search)
+    const provider = params.get('provider') || 'le fournisseur'
+    const reason = params.get('reason') || 'unknown_error'
+
+    const messages = {
+      access_denied: `Vous avez refusé l'accès depuis ${provider}.`,
+      invalid_state: "La demande de connexion a expiré ou n'est plus valide, réessayez.",
+      token_exchange_failed: `${provider} a refusé d'échanger le code d'autorisation.`,
+      profile_fetch_failed: `Impossible de récupérer votre profil depuis ${provider}.`,
+      server_error: 'Une erreur inattendue est survenue côté serveur.'
+    }
+
+    document.getElementById('details').innerText = messages[reason] || `Erreur : ${reason}`
+  </script>
+</body>
+</html>

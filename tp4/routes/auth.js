@@ -29,7 +29,6 @@ router.post('/register', async (req, res) => {
   }
 })
 
-// Étape 6 : Zéro-Confiance — le mot de passe seul ne délivre plus jamais de jeton.
 router.post('/login', async (req, res) => {
   const { username, password } = req.body
 
@@ -54,7 +53,6 @@ router.post('/login', async (req, res) => {
     return
   }
 
-  // Authentification (1er facteur) réussie : réinitialise le compteur
   delete failedAttempts[username]
 
   if (!user.two_factor_enabled) {

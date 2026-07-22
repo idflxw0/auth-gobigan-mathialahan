@@ -26,7 +26,6 @@ const refreshCookieOptions = {
 
 const PASSWORD_POLICY = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{12,}$/
 
-// Renvoie l'arsenal de gadgets de Batman
 router.get('/secrets', checkJWT, (req, res) => {
   res.json([
     { name: 'Batarang', desc: 'Arme de jet', icon: 'fa-shuriken' },
@@ -39,7 +38,6 @@ router.get('/user/me', checkJWT, (req, res) => {
   res.json({ id: req.user.id, username: req.user.username, role: req.user.role })
 })
 
-// Challenge 2 : route protégée nécessitant en plus la double authentification
 router.get('/user/secret-batmobile', checkJWT, require2FA, (req, res) => {
   res.json({
     message: 'Commandes de la Batmobile déverrouillées.',
@@ -47,7 +45,6 @@ router.get('/user/secret-batmobile', checkJWT, require2FA, (req, res) => {
   })
 })
 
-// Étape 3 + Challenge 1 : rafraîchissement de l'accessToken avec rotation et détection de vol
 router.post('/auth/refresh', (req, res) => {
   const oldToken = req.cookies.refreshToken
   if (!oldToken) {
@@ -102,7 +99,6 @@ router.post('/auth/refresh', (req, res) => {
   res.json({ message: 'Jeton rafraîchi.' })
 })
 
-// Étape 5 : changement de mot de passe (double validation côté serveur)
 router.post('/auth/change-password', checkJWT, async (req, res) => {
   const { oldPassword, newPassword } = req.body
 
