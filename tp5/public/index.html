@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Connexion - Bat-Ordinateur</title>
+</head>
+<body>
+  <h1>Connexion à la Batcave</h1>
+
+  <section id="oauth-providers">
+    <a href="/auth/oauth/google/start"><button type="button">Se connecter avec Google</button></a>
+    <a href="/auth/oauth/github/start"><button type="button">Se connecter avec GitHub</button></a>
+    <a href="/auth/oauth/facebook/start"><button type="button">Se connecter avec Facebook</button></a>
+    <a href="/auth/oauth/batauth/start"><button type="button">Connexion via Bat-Auth</button></a>
+  </section>
+
+  <hr />
+
+  <form id="login-form">
+    <label for="username">Nom d'utilisateur</label>
+    <input
+      type="text"
+      id="username"
+      name="username"
+      placeholder="Nom d'utilisateur"
+      required
+    />
+    <label for="password">Mot de passe</label>
+    <input
+      type="password"
+      id="password"
+      name="password"
+      placeholder="Mot de passe"
+      required
+    />
+    <button type="submit">Se connecter</button>
+    <p id="message"></p>
+    <a href="/register.html">Pas encore de compte ? S'inscrire</a>
+    <br />
+    <a href="/setup-2fa.html">Activer la double authentification</a>
+  </form>
+  <script src="/index.js"></script>
+</body>
+</html>

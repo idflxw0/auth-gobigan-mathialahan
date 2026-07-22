@@ -14,7 +14,6 @@ document.getElementById('login-form').onsubmit = async e => {
   const data = await response.json().catch(() => ({}))
 
   if (response.ok && data.requires2FA) {
-    // 1er facteur validé : le serveur n'a délivré aucun jeton, direction le 2e facteur.
     window.location.href = `/login-2fa.html?username=${encodeURIComponent(data.username)}`
     return
   }
