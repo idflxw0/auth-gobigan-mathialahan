@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Double authentification - Bat-Ordinateur</title>
+</head>
+<body>
+  <h1>Vérification en deux étapes</h1>
+  <p>Alfred vient de vous transmettre un code secret. Saisissez-le pour débloquer les commandes critiques.</p>
+  <form id="verify-2fa-form">
+    <label for="code">Code secret</label>
+    <input type="text" id="code" placeholder="Code reçu d'Alfred" required />
+    <button type="submit">Valider</button>
+    <p id="message"></p>
+  </form>
+
+  <script src="/apiClient.js"></script>
+  <script src="/verify-2fa.js"></script>
+</body>
+</html>

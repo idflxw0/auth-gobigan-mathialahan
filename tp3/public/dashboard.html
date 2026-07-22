@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bat-Ordinateur</title>
+</head>
+<body>
+  <h1>Bat-Ordinateur</h1>
+  <p id="welcome">Bienvenue, Justicier...</p>
+  <button id="logout-btn">Se déconnecter</button>
+
+  <div
+    id="arsenal"
+    style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem;"
+  ></div>
+
+  <h2>Sécurité du compte</h2>
+  <form id="change-password-form">
+    <label for="old-password">Ancien mot de passe</label>
+    <input type="password" id="old-password" required />
+    <label for="new-password">Nouveau mot de passe</label>
+    <input type="password" id="new-password" required />
+    <button type="submit">Changer le mot de passe</button>
+    <p id="password-message"></p>
+  </form>
+
+  <h2>Commandes Batmobile (2FA requis)</h2>
+  <button id="secret-batmobile-btn">Accéder aux commandes de la Batmobile</button>
+  <p id="batmobile-message"></p>
+
+  <script src="/apiClient.js"></script>
+  <script src="/dashboard.js"></script>
+</body>
+</html>
